@@ -136,9 +136,6 @@ If the first inlet receives a `bang` and GCD-8 is not running (**RUN** button of
 This is basically a way to free the sequencer from the master clock's authority, making it possible to use external "irregular clocks" or other triggering events. 
 
 >[!NOTE]
->As mentioned before, this only works if the **RUN** button is off.
-
->[!NOTE]
 >The **STEP RATE** setting has no effect when the sequence ris triggered externally
 
 
