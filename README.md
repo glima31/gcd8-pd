@@ -2,9 +2,9 @@
 ![GitHub Release](https://img.shields.io/github/v/release/glima31/gcd8-pd)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-GCD-8 is an 8-track sample-based expressive rhythm programmer for Pure Data. Each track is built around a **sampler with a custom velocity response**, which shapes the sound according to how hard each hit is played. Rather than just turning softer hits down, it can also make them darker, shorter and less punchy, the way real percussion sounds when struck more gently. 
+GCD-8 is an 8-track sample-based expressive rhythm programmer for Pure Data. Each track is built around a sampler with a custom velocity response, which shapes the sound according to how hard each hit is played. Rather than just turning softer hits down, it can also make them darker, shorter and less punchy, the way real percussion sounds when struck more gently. 
 
-The sampler is driven by three nested euclidean sequencers: the **base pattern generator** sets the rhythm, while the other two, the **accent generator** and the **euclidean panner**, decide which hits are accented and where each one lands in the stereo field. These two advance on hits instead of clock ticks, so accents never fall on silent steps, and both patterns loop in lockstep with the base pattern, whatever its length or density.
+The sampler is driven by three nested euclidean sequencers: the base pattern generator sets the rhythm, while the other two, the accent generator and the euclidean panner, decide which hits are accented and where each one lands in the stereo field. These two advance on hits instead of clock ticks, so accents never fall on silent steps, and both patterns loop in lockstep with the base pattern, whatever its length or density.
 
 Here’s a short demo using metallic hit samples, with the velocity response already tuned:
 
@@ -46,17 +46,17 @@ Sounding machine-like isn’t always a bad thing, though. With little to no twea
 
 
 ## Features
-- **Velocity response** controls that shape how velocity affects each sample's **amplitude**, **tone**, **start position**, **attack** and **decay**
-- **AHD/AD amplitude envelope** with velocity-sensitive attack and decay, and an adjustable hold stage
-- **Euclidean rhythm generator** with **step rate**, **length**, **hits** and **shift** controls
-- **Velocity jitter** with **depth** and **ceiling** controls
-- **Euclidean accent generator** with **quantity**, **intensity** and **shift** controls
-- **Euclidean panner** with **hits**, **spread** and **side** controls
-- Start and end position sliders to **trim each sample's active region**
-- Stereo **main mix outlets**, plus **individual stereo outlets** for each track
-- **Direct sequencer outlets** for tracks 7 and 8 (hit, velocity, accent and rest)
-- **External control via inlets**: start/stop, track triggering, track muting and clock rate
-- **Full state persistence**: all control values and loaded sample paths are saved with the patch
+- Velocity response controls that shape how velocity affects each sample's amplitude, tone, start position, attack and decay
+- AHD/AD amplitude envelope with velocity-sensitive attack and decay, and an adjustable hold stage
+- Euclidean rhythm generator with step rate, length, hits and shift controls
+- Velocity jitter with depth and ceiling controls
+- Euclidean accent generator with quantity, intensity and shift controls
+- Euclidean panner with hits, spread and side controls
+- Start and end position sliders to trim each sample's active region
+- Stereo main mix outlets, plus individual stereo outlets for each track
+- Direct sequencer outlets for tracks 7 and 8 (hit, velocity, accent and rest)
+- External control via inlets: start/stop, track triggering, track muting and clock rate
+- Full state persistence: all control values and loaded sample paths are saved with the patch
 
 
 ## Getting Started
@@ -65,14 +65,14 @@ Sounding machine-like isn’t always a bad thing, though. With little to no twea
 
 The recommended way to run GCD-8 is with [Plugdata](https://plugdata.org), which already includes the [ELSE](https://github.com/porres/pd-else) and [cyclone](https://github.com/porres/pd-cyclone) libraries it depends on. It's also the only way to [use GCD-8 inside a DAW](#using-gcd-8-in-your-daw).
 
-To use GCD-8 in **vanilla Pd** instead, install [ELSE v1.0-rc13](https://github.com/porres/pd-else/releases#release-v.1.0-rc13) and [cyclone](https://github.com/porres/pd-cyclone), then add both folders to *Preferences → Path*.
+To use GCD-8 in vanilla Pd instead, install [ELSE v1.0-rc13](https://github.com/porres/pd-else/releases#release-v.1.0-rc13) and [cyclone](https://github.com/porres/pd-cyclone), then add both folders to *Preferences → Path*.
 
 ### Installation
 
 Download the latest release archive from the [Releases page](https://github.com/glima31/gcd8-pd/releases) and extract it.
 
 > [!IMPORTANT]
-> You can put the extracted folder anywhere, but **don't move or rename anything inside it**. GCD-8's patches find each other through relative paths, so moving a single file can leave Pd unable to create its objects.
+> You can put the extracted folder anywhere, but don't move or rename anything inside it. GCD-8's patches find each other through relative paths, so moving a single file can leave Pd unable to create its objects.
 
 ### Quick start
 
@@ -140,7 +140,7 @@ The **LEVEL** knob acts as a level trimmer for the main mix output (outlets 0 an
 ### Selecting Tracks for Editing
 ![track strips screenshot](images/track_strips.png)
 
-By default, the track editor displays the sampler and sequencer controls for track #1. To edit another track, **click on its respective numbered button**. 
+By default, the track editor displays the sampler and sequencer controls for track #1. To edit another track, click on its respective numbered button. 
 
 The currently selected track's strip has its border and background conveniently highlighted. 
 
@@ -189,18 +189,18 @@ The **JITTER** controls allow you to tweak the range of randomized velocities:
 #### Accents
 ![accents screenshot](images/accents.png)
 
-Internally, each track has a second euclidean sequencer whose sole purpose is to select which hits from the base pattern are accented. For this reason, instead of advancing on every clock tick, this sequencer only advances whenever there is a base pattern hit. Also, its sequence length is always equal to the value set in the **HITS** knob of the **BASE PATTERN** section. In other words, while the base pattern generator answers the question "which of these steps are hits?", the **accent generator** answers "which of these hits are accented?".
+Internally, each track has a second euclidean sequencer whose sole purpose is to select which hits from the base pattern are accented. For this reason, instead of advancing on every clock tick, this sequencer only advances whenever there is a base pattern hit. Also, its sequence length is always equal to the value set in the **HITS** knob of the **BASE PATTERN** section. In other words, while the base pattern generator answers the question "which of these steps are hits?", the accent generator answers "which of these hits are accented?".
 
-When the **accent generator** fires a hit, the velocity value generated by **JITTER** is boosted.
+When the accent generator fires a hit, the velocity value generated by **JITTER** is boosted.
 
-The **QUANTITY** knob determines how many base pattern hits are accented. Under the hood, this sets the number of hits in our second euclidean sequencer acting as the **accent generator**. When this knob is set to its maximum position, all hits of the base pattern are accented.
+The **QUANTITY** knob determines how many base pattern hits are accented. Under the hood, this sets the number of hits in our second euclidean sequencer acting as the accent generator. When this knob is set to its maximum position, all hits of the base pattern are accented.
 
 The amount of boost to add to the current velocity value is set by the **INTENSITY** knob. 
 
 >[!NOTE]
->Accents use the headroom available above the **CEILING**: an accented hit gets `INTENSITY × (1 - CEILING)` added to its velocity. This means that **with the CEILING at its maximum position (default), accents have no effect**. Lower the **CEILING** to make room for them.
+>Accents use the headroom available above the **CEILING**: an accented hit gets `INTENSITY × (1 - CEILING)` added to its velocity. This means that with the **CEILING** at its maximum position (default), accents have no effect. Lower the **CEILING** to make room for them.
 
-The **SHIFT** knob rotates the pattern of the **accent generator** euclidean sequencer. 
+The **SHIFT** knob rotates the pattern of the accent generator euclidean sequencer. 
 
 To exemplify, let's say we set the **CEILING** to `0.5`, the **DEPTH** to `0` and the **INTENSITY** to its maximum position. Non-accented hits are played at `0.5` and accented hits at full velocity (`1.0`). Increasing the **DEPTH** then randomizes both, while accented hits always stay above the non-accented ones.
 
@@ -208,19 +208,19 @@ To exemplify, let's say we set the **CEILING** to `0.5`, the **DEPTH** to `0` an
 #### Tuning the Sampler's Velocity Response
 ![velocity response section screenshot](images/velocity_response.png)
 
-GCD-8's **velocity response** implementation assumes that the loaded sample in its original form (after optionally applying any start/end/level trimming) corresponds to the sound that should be played at full velocity. Tweaking the controls under this section will determine how **lower velocities** shape the sound. 
+GCD-8's velocity response implementation assumes that the loaded sample in its original form (after optionally applying any start/end/level trimming) corresponds to the sound that should be played at full velocity. Tweaking the controls under this section will determine how lower velocities shape the sound. 
 
-All knobs except **HOLD** are **depths**: at their minimum position, velocity has no effect on their underlying parameter. **The higher the depth, the more softer hits differ from hits at full velocity**, which are **never affected by these knobs**. 
+All knobs except **HOLD** are depths: at their minimum position, velocity has no effect on their underlying parameter. The higher the depth, the more softer hits differ from hits at full velocity, which are never affected by these knobs. 
 
-The **velocity response depth** controls are:
+The velocity response depth controls are:
 
 - **AMP.**: lowers the level of softer hits. At its maximum position, the level follows the velocity squared (a hit at velocity `0.5` plays at a quarter of the level).
 - **TONE**: makes softer hits darker using a low-pass filter. At its maximum position, the cutoff frequency goes from 24 kHz at full velocity down to 600 Hz at velocity `0`.
-- **START**: makes softer hits skip part of the sample's beginning. If the sample is a one-shot percussive sample, this can be used to **soften the transient** on lower velocities. 
+- **START**: makes softer hits skip part of the sample's beginning. If the sample is a one-shot percussive sample, this can be used to soften the transient on lower velocities. 
 - **ATTACK**: makes softer hits fade in more slowly, with up to 150 ms of attack at velocity `0`.
 - **DECAY**: makes softer hits shorter. At its maximum position, a hit at velocity `0` lasts 15% of its normal length.
 
-The **HOLD** knob is not affected by velocity. It sets the length of the hold stage of the AHD amplitude envelope. By default, this knob is set to its maximum position, which sets the length of the HOLD stage to be 95% of the whole AHD envelope. **Setting the knob to `0` turns the envelope into an AD envelope**. 
+The **HOLD** knob is not affected by velocity. It sets the length of the hold stage of the AHD amplitude envelope. By default, this knob is set to its maximum position, which sets the length of the HOLD stage to be 95% of the whole AHD envelope. Setting the knob to `0` turns the envelope into an AD envelope. 
 
 >[!TIP]
 >The right settings depend entirely on the sample. For short, dry samples (e.g., a wooden stick hit), **AMP.** and a bit of **TONE** are usually enough. 
@@ -234,7 +234,7 @@ The **HOLD** knob is not affected by velocity. It sets the length of the hold st
 ### Panning
 ![panning section screenshot](images/panning.png)
 
-Just like the **accent generator**, each track has another "slave" euclidean sequencer that only advances when there is a base pattern hit and its length (the total number of steps) is always equal to the number of **HITS** set in the **BASE PATTERN** section. 
+Just like the accent generator, each track has another "slave" euclidean sequencer that only advances when there is a base pattern hit and its length (the total number of steps) is always equal to the number of **HITS** set in the **BASE PATTERN** section. 
 
 The **HITS** knob of the **PANNING** section determines how many hits in the base sequence should be panned to the side selected by the **SIDE** radio button. The remaining hits are panned to the opposite side.
 
@@ -243,21 +243,21 @@ The **SPREAD** knob sets how far from the center the hits are panned. By default
 To exemplify, let's say we have a base pattern of `16` steps from which `4` are hits. If we set our **SIDE** to `R`, increase the **SPREAD** a bit and set the **HITS** to `2`, the panning will alternate on every hit (the first hit will be panned to the right, the second one to the left, the third one to the right, etc.).  
 
 >[!NOTE]
->If the **HITS** knob is set to its maximum position, **all hits in the sequence** will be panned to **SIDE**. 
+>If the **HITS** knob is set to its maximum position, all hits in the sequence will be panned to **SIDE**. 
 
 
 ### Muting Tracks
 ![muted tracks screenshot](images/muting_tracks.png)
 
-The button on top of each track strip acts as a mute/unmute toggle. When a track is **muted**, the button is grey. Otherwise, it is red.
+The button on top of each track strip acts as a mute/unmute toggle. When a track is muted, the button is grey. Otherwise, it is red.
 
-It is also possible to toggle the mute/unmute status of a specific track with the **1st inlet's** `mute` **method** (e.g., `[mute 2 (` to mute/unmute track 2).
+It is also possible to toggle the mute/unmute status of a specific track with the 1st inlet's `mute` method (e.g., `[mute 2 (` to mute/unmute track 2).
 
 >[!TIP]
 >If you have a hardware MIDI controller/keyboard, you can easily assign certain buttons/keys to mute/unmute specific tracks. This makes GCD-8 very "jammable". 
 
 >[!NOTE]
->All the signal outlets (main mix + individual tracks) are **post-mute**.
+>All the signal outlets (main mix + individual tracks) are post-mute.
 
 
 ### Inlets
