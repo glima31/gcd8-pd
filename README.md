@@ -30,6 +30,7 @@ Sounding machine-like isn’t always a bad thing, though. With little to no twea
 - [Usage Guide](#usage-guide)
     - [Configuring the Master Clock](#configuring-the-master-clock)
     - [Controlling the Sequencer State](#controlling-the-sequencer-state)
+        - [External Triggers](#external-triggers)
     - [Adjusting the Main Mix Output Level](#adjusting-the-main-mix-output-level)
     - [Selecting Tracks for Editing](#selecting-tracks-for-editing)
     - [Loading and Auditioning Samples](#loading-and-auditioning-samples)
