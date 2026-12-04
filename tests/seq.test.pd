@@ -52,6 +52,8 @@
 #X listbox 845 507 17 0 0 0 - - - 24;
 #X text 790 548 steps \, hits \, shift \, accent_hits \, accent_shift \, pan_hits;
 #X obj 338 414 gcd8.seq test-clock;
+#X obj 575 -24 bng 53 250 50 0 empty empty empty 0 -10 0 10 #191919 #ffffff #ffffff;
+#X text 547 -51 External Tick (only works when the seq is stopped);
 #X connect 2 0 16 1;
 #X connect 2 0 1 0 32.................S....f7++++D....H++++qB....;
 #X connect 13 0 15 0;
@@ -91,3 +93,4 @@
 #X connect 51 3 4 0 32.................b....jM....G....YC....D....;
 #X connect 51 4 6 0 32.................O....rQ...vC....aD...nD....;
 #X connect 51 5 49 0 32.................E....PW...PA....zE...nD....;
+#X connect 52 0 51 0 48.................yE...n2++++bA...58+++OW....E++++yE...Pw+++efA...;
