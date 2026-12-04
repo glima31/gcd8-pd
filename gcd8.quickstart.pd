@@ -1,12 +1,12 @@
 #N canvas 0 28 1017 515 12;
 #X declare -path abstractions;
-#X obj 49 27 declare -path abstractions;
+#X obj 774 74 declare -path abstractions;
 #X obj 49 68 gcd8~;
 #A saved 1 level 1;
 #A saved 1 mute 0;
 #A saved 1 step_rate 2;
 #A saved 1 steps 1;
-#A saved 1 hits 0;
+#A saved 1 hits 1;
 #A saved 1 shift 0;
 #A saved 1 jitter_level 0;
 #A saved 1 jitter_ceil 1;
@@ -34,8 +34,8 @@
 #A saved 2 level 1;
 #A saved 2 mute 0;
 #A saved 2 step_rate 2;
-#A saved 2 steps 1;
-#A saved 2 hits 0;
+#A saved 2 steps 13;
+#A saved 2 hits 0.376;
 #A saved 2 shift 0;
 #A saved 2 jitter_level 0;
 #A saved 2 jitter_ceil 1;
@@ -224,7 +224,7 @@
 #A saved 8 vel_amp 0;
 #A saved 8 env_shape 1;
 #A saved 8 vel_decay 0;
-#A saved selected_track 1;
+#A saved selected_track 2;
 #A saved main_level 0.780821;
 #A saved clock 120 0;
 #X obj 49 649 dac~;
@@ -236,9 +236,12 @@
 #X text 109 616 ----------------- Individual L and R outputs for each track ------------;
 #X text 532 672 Track #7 euclidean sequencer direct outs. In order: \; - Bang on HIT \; - Current hit velocity (0.0 - 1.0) \; - Bang on ACCENT \; - Bang on REST \; \; NOTE: The 4 remaining outlets correspond to the sequencer direct outs of track #8;
 #X text 749 576 <--- Track selectors;
+#X obj 49 18 bng 25 250 50 0 empty empty empty 0 -10 0 10 #333333 #eeeeee #111111;
+#X text 85 17 <--- Bang to manually advance the sequencers \; NOTE: If GCD-8 is in RUN mode \, manual triggers are ignored;
 #X connect 1 0 2 0;
 #X connect 1 1 2 1;
 #X connect 1 18 4 0;
 #X connect 1 19 3 0;
 #X connect 1 20 5 0;
 #X connect 1 21 6 0;
+#X connect 11 0 1 0;
