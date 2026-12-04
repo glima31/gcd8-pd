@@ -14,6 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check if GUI version matches the release tag
+        run: |
+          grep -qE "cnv .* empty empty ${GITHUB_REF_NAME//./\\.} " abstractions/gcd8~.pd \
+            || { echo "::error::GUI version in gcd8~.pd does not match tag ${GITHUB_REF_NAME}"; exit 1; }
+
       - name: Build release archive
         run: |
           git archive --format=zip --prefix="gcd8-${GITHUB_REF_NAME}/" \
