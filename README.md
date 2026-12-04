@@ -130,6 +130,17 @@ To stop the sequencers, press the **RUN** button again.
 
 The **RESET** button resets all internal sequencers back to step 0. This is particularly useful when recording tracks in separate takes inside a DAW, to make sure each take starts from the beginning of the sequence.
 
+#### External triggers
+If the first inlet receives a `bang` and GCD-8 is not running (**RUN** button off), all the tracks advance by 1 step. 
+
+This is basically a way to free the sequencer from the master clock's authority, making it possible to use external "irregular clocks" or other triggering events. 
+
+>[!NOTE]
+>As mentioned before, this only works if the **RUN** button is off.
+
+>[!NOTE]
+>The **STEP RATE** setting has no effect when the sequence ris triggered externally
+
 
 ### Adjusting the Main Mix Output Level
 ![main output section screenshot](images/main_output.png)
@@ -264,6 +275,7 @@ It is also possible to toggle the mute/unmute status of a specific track with th
 | Inlet | Accepted Values / Methods |
 | ----- | ----------- |
 | 0     | float: `1` to start the sequencer, `0` to stop it   |
+|    | bang: advance all the sequencers by 1 step. This is ignored if **RUN** is on |
 |       | `ext`: set the master clock to external (**EXT.**) mode  |
 |       | `trigger <f,f>`: trigger a specific track. The first float is the track number (1-8) and the second is the velocity (0.0-1.0) | 
 |       | `mute <f>`: mute/unmute a specific track (e.g., `[mute 2 (` to mute/unmute track 2) |
