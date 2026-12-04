@@ -842,7 +842,7 @@
 #X obj 300 391 cnv 12 35 12 empty empty HOLD 3 6 0 11 #4a4a4a #eeeeee 0;
 #X obj 390 200 cnv 12 35 12 empty empty LEVEL 3 6 0 11 #4a4a4a #eeeeee 0;
 #X obj 8 11 cnv 15 169 119 empty empty GCD-8 21 33 0 42 #4a4a4a #eeeeee 0;
-#X obj 114 62 cnv 15 31 10 empty empty v0.3.0 0 6 0 11 #4a4a4a #eeeeee 0;
+#X obj 114 62 cnv 15 31 10 empty empty v0.1.0 0 6 0 11 #4a4a4a #eeeeee 0;
 #X obj 27 93 cnv 15 128 19 empty empty github.com/glima31/gcd8-pd 3 7 0 9 #4a4a4a #eeeeee 0;
 #X obj 200 24 cnv 15 171 20 empty \$0-filename-display-set empty 10 12 0 11 #191919 #e1e1e1 0;
 #X obj 17 170 cnv 15 73 23 empty \$0-bpm-display 120\ BPM 10 12 0 11 #191919 #e1e1e1 0;
